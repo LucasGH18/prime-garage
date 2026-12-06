@@ -205,10 +205,10 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-s
 <section id="avaliacoes"><div class="wrap">
  <div class="rv"><h2>O que dizem sobre nós</h2><p class="lead">Avaliações de clientes no Google.</p></div>
  <div class="rev">
-  <div class="score rv"><b>4,6</b><span>/5</span>
+  <div class="score rv"><b id="rt">4,6</b><span>/5</span>
    <div class="stars" aria-label="4,6 de 5 estrelas"></div>
-   <p>13 avaliações no Google</p></div>
-  <div class="quotes rv">
+   <p id="ct">13 avaliações no Google</p></div>
+  <div class="quotes rv" id="qs">
    <blockquote>“Uma mecânica organizada, confiável e com preço justo! Sempre pontuais. Recomendo!”<div class="src">Cliente, avaliação no Google</div></blockquote>
    <blockquote>“Excelentes profissionais!!! Serviço nota 1000.”<div class="src">Cliente, avaliação no Google</div></blockquote>
    <blockquote>“Atenção e respeito ao cliente com preço justo.”<div class="src">Cliente, avaliação no Google</div></blockquote>
@@ -234,7 +234,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-s
   <div class="info rv" id="contato">
    <h2 style="font-size:2.2rem">Contato</h2>
    <div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div>Rua Nina Sanzi, 62<small>Calafate, Belo Horizonte – MG, CEP 30441-480</small></div></div>
-   <div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17v3a2 2 0 01-2.2 2A19 19 0 012 4.2 2 2 0 014 2h3l2 5-2.5 1.5a14 14 0 006 6L16 12l5 2z"/></svg></span><div><a href="tel:+5531982163505">(31) 98216-3505</a> · <a href="tel:+553121272267">(31) 2127-2267</a><small>WhatsApp e telefone fixo</small></div></div>
+   <div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17v3a2 2 0 01-2.2 2A19 19 0 012 4.2 2 2 0 014 2h3l2 5-2.5 1.5a14 14 0 006 6L16 12l5 2z"/></svg></span><div id="ph"><a href="tel:+5531982163505">(31) 98216-3505</a> · <a href="tel:+553121272267">(31) 2127-2267</a><small>WhatsApp e telefone fixo</small></div></div>
    <table class="hours" aria-label="Horários"><tbody id="hours"></tbody></table>
    <div class="map"><div style="flex:1;min-width:180px"><b>Veja no Google Maps</b><br><span class="src">Rua Nina Sanzi, 62, Calafate</span></div>
     <a class="btn btn-gold btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Rua+Nina+Sanzi+62+Calafate+Belo+Horizonte+MG+30441-480">Abrir mapa</a></div>
@@ -252,9 +252,23 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-s
 <script>
 (function(){
  // Edite aqui: número, mensagem e horários
- var WA='5531982163505';
+ /* ===== EDITE AQUI: todas as informações que mudam ficam neste bloco ===== */
+ var SITE={
+  whatsapp:'5531982163505',
+  phones:[{tel:'+5531982163505',label:'(31) 98216-3505'},{tel:'+553121272267',label:'(31) 2127-2267'}],
+  rating:'4,6',
+  total:13,
+  reviews:[
+   'Uma mecânica organizada, confiável e com preço justo! Sempre pontuais. Recomendo!',
+   'Excelentes profissionais!!! Serviço nota 1000.',
+   'Atenção e respeito ao cliente com preço justo.'
+  ],
+  hours:[['Segunda a sexta','08:00 às 17:30'],['Retirada de veículos','Até as 17:00']]
+ };
+ /* ===== FIM DO BLOCO EDITÁVEL ===== */
+ var WA=SITE.whatsapp;
  var MSG='Olá! Acessei o site da Prime Garage e gostaria de solicitar um orçamento para meu veículo.';
- var HOURS=[['Segunda a sexta','08:00 às 17:30'],['Retirada de veículos','Até as 17:00']];
+ var HOURS=SITE.hours;
  var $=function(s){return document.querySelector(s)};
  var I=function(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'};
  var SV=[
@@ -268,8 +282,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-s
  ];
  $('#svc').innerHTML=SV.map(function(s){return '<article class="card rv"><div class="ic">'+s[2]+'</div><h3>'+s[0]+'</h3><p>'+s[1]+'</p><a class="btn btn-line btn-sm" href="#orcamento" data-s="'+s[0]+'">Solicitar orçamento</a></article>'}).join('');
  $('#svc').addEventListener('click',function(e){var a=e.target.closest('a[data-s]');if(a){var t=$('#form [name=desc]');if(!t.value)t.value='Gostaria de um orçamento para: '+a.dataset.s+'.'}});
- var star='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.500 7 .8-5.200 4.800 1.400 7L12 17.500 5.800 21l1.400-7L2 9.300l7-.8z"/></svg>';
- $('.stars').innerHTML=star+star+star+star+'<svg viewBox="0 0 24 24"><defs><linearGradient id="h"><stop offset="60%" stop-color="#f2b705"/><stop offset="60%" stop-color="#444"/></linearGradient></defs><path fill="url(#h)" d="M12 2l3 6.500 7 .8-5.200 4.800 1.400 7L12 17.500 5.800 21l1.400-7L2 9.300l7-.8z"/></svg>';
+ var PCT=Math.max(0,Math.min(100,Math.round((parseFloat(String(SITE.rating).replace(',','.'))-4)*100)));var star='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.500 7 .8-5.200 4.800 1.400 7L12 17.500 5.800 21l1.400-7L2 9.300l7-.8z"/></svg>';
+ $('.stars').innerHTML=star+star+star+star+'<svg viewBox="0 0 24 24"><defs><linearGradient id="h"><stop offset="'+PCT+'%" stop-color="#f2b705"/><stop offset="'+PCT+'%" stop-color="#444"/></linearGradient></defs><path fill="url(#h)" d="M12 2l3 6.500 7 .8-5.200 4.800 1.400 7L12 17.500 5.800 21l1.400-7L2 9.300l7-.8z"/></svg>';
  var G=['Fachada da oficina','Veículo em atendimento','Equipe em ação','Serviço de freios','Diagnóstico','Suspensão'];
  $('#gal').innerHTML=G.map(function(g){return '<button class="ph rv" data-g="'+g+'" aria-label="Ampliar: '+g+'" style="color:inherit;font:inherit"><div>'+I('<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="4"/>')+g+'<br><small>Foto real em breve</small></div></button>'}).join('');
  var lb=$('#lb');
@@ -279,6 +293,12 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-s
  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
  $('#hours').innerHTML=HOURS.map(function(h,i){return '<tr'+(i===0?' class="open"':'')+'><td>'+h[0]+'</td><td>'+h[1]+'</td></tr>'}).join('');
  $('#y').textContent=new Date().getFullYear();
+ $('#rt').textContent=SITE.rating;
+ $('#ct').textContent=SITE.total+' avaliações no Google';
+ $('.stars').setAttribute('aria-label',SITE.rating+' de 5 estrelas');
+ var qs=$('#qs');qs.textContent='';
+ SITE.reviews.forEach(function(t){var b=document.createElement('blockquote');b.appendChild(document.createTextNode('\u201c'+t+'\u201d'));var s=document.createElement('div');s.className='src';s.textContent='Cliente, avaliação no Google';b.appendChild(s);qs.appendChild(b)});
+ $('#ph').innerHTML=SITE.phones.map(function(p){return '<a href="tel:'+p.tel+'">'+p.label+'</a>'}).join(' · ')+'<small>WhatsApp e telefone fixo</small>';
  $('#fab').href='https://wa.me/'+WA+'?text='+encodeURIComponent(MSG);
  var burger=$('#burger'),menu=$('#menu');
  burger.onclick=function(){var o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
